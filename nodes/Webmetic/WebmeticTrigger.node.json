@@ -1,0 +1,20 @@
+{
+  "node": "n8n-nodes-webmetic.webmeticTrigger",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "Marketing & Content"
+  ],
+  "resources": {
+    "credentialDocumentation": [
+      {
+        "url": "https://www.npmjs.com/package/n8n-nodes-webmetic"
+      }
+    ],
+    "primaryDocumentation": [
+      {
+        "url": "https://www.npmjs.com/package/n8n-nodes-webmetic"
+      }
+    ]
+  }
+}

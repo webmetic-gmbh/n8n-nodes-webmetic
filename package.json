@@ -1,7 +1,7 @@
 {
   "name": "n8n-nodes-webmetic",
-  "version": "0.5.2",
-  "description": "n8n node for Webmetic API - Get company visits data (new, intensive, and returning visitors) with minute-level date filtering, and find contact persons at visiting companies",
+  "version": "0.6.0",
+  "description": "n8n nodes for Webmetic: get company visits data (new, intensive, and returning visitors) with minute-level date filtering, find contact persons at visiting companies, and start workflows the moment a company visits your website (webhook trigger)",
   "keywords": [
     "n8n-community-node-package",
     "n8n",
@@ -10,7 +10,10 @@
     "lead-generation",
     "contacts",
     "sales-intelligence",
-    "marketing"
+    "marketing",
+    "webhook",
+    "trigger",
+    "website-visitors"
   ],
   "license": "MIT",
   "homepage": "https://webmetic.de",
@@ -43,10 +46,12 @@
       "dist/credentials/WebmeticApi.credentials.js"
     ],
     "nodes": [
-      "dist/nodes/Webmetic/Webmetic.node.js"
+      "dist/nodes/Webmetic/Webmetic.node.js",
+      "dist/nodes/Webmetic/WebmeticTrigger.node.js"
     ]
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
     "@typescript-eslint/parser": "~8.32.0",
     "eslint": "^8.57.0",
     "eslint-plugin-n8n-nodes-base": "^1.16.3",

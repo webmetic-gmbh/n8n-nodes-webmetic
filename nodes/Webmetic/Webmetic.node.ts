@@ -24,13 +24,13 @@ function explain(status: number, code: string, detail: JsonObject): [string, str
   if (code === "API_KEY_NOT_AUTHORIZED") {
     return [
       "This domain is not in your Webmetic account",
-      "Enter the domain exactly as it appears in your Webmetic dashboard, with or without www.",
+      "Enter the main domain as shown under Menu > Websites in your Webmetic dashboard (for example example.com), without https:// and without www. This also applies if the tracking code runs on a subdomain.",
     ];
   }
-  if (code === "TRIAL_EXPIRED") {
+  if (code === "INVALID_DATE") {
     return [
-      "Your Webmetic trial has ended",
-      `Choose a plan in your ${dashboardLink("", "Webmetic dashboard")} to keep receiving visitor data.`,
+      "Webmetic cannot read this date",
+      String(detail.message ?? "Use an ISO date such as 2026-10-01 or a relative value such as -7 days."),
     ];
   }
   if (code === "CONTACTS_SETUP_REQUIRED") {
@@ -43,6 +43,18 @@ function explain(status: number, code: string, detail: JsonObject): [string, str
     return [
       "This company has not visited your website",
       "Contacts are available for companies Webmetic identified on your website. Use the Company ID from a Webmetic visits node.",
+    ];
+  }
+  if (code === "ACCOUNT_NOT_ELIGIBLE") {
+    return [
+      "Your Webmetic account cannot use contacts at the moment",
+      `This happens for example after a cancellation. Check your plan in the ${dashboardLink("", "Webmetic dashboard")}.`,
+    ];
+  }
+  if (code === "FEATURE_DISABLED") {
+    return [
+      "Contacts are not enabled for your account",
+      "Your provider has turned this feature off. Please contact them.",
     ];
   }
   if (code === "COMPANY_WITHOUT_WEBSITE") {
@@ -467,7 +479,8 @@ export class Webmetic implements INodeType {
         },
         default: "",
         placeholder: "example.com",
-        description: "The domain name for retrieving company visit data",
+        description:
+          "The main domain as shown under Menu > Websites in your Webmetic dashboard, without https:// and without www. Use the main domain even if the tracking code runs on a subdomain.",
         routing: {
           request: {
             qs: {
