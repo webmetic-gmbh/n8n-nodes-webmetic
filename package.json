@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-webmetic",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "n8n nodes for Webmetic: get company visits data (new, intensive, and returning visitors) with minute-level date filtering, find contact persons at visiting companies, and start workflows the moment a company visits your website (webhook trigger)",
   "keywords": [
     "n8n-community-node-package",

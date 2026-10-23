@@ -59,7 +59,7 @@ If nobody fits at a company, the node outputs no item for it and nothing is char
 
 ### Webmetic Trigger
 
-The **Webmetic Trigger** node starts the workflow within about two minutes of a visit, without a schedule. When you activate the workflow, the node registers a webhook in your Webmetic account for its own address; when you deactivate the workflow, it removes the webhook again. You can see the workflow under [Integrations › n8n](https://app.webmetic.de/?menu=n8n) in your Webmetic dashboard. Click **Test** there to send a sample company (Beispiel GmbH) while the workflow is active or n8n is listening for a test event.
+The **Webmetic Trigger** node starts the workflow within about two minutes of a visit, without a schedule. When you activate the workflow, the node registers a webhook in your Webmetic account for its own address; when you deactivate the workflow, it removes the webhook again. To test, click **Execute step** (or **Listen for test event**): Webmetic sends a sample company (Beispiel GmbH) within seconds, so you can map its fields in the next nodes.
 
 - **Events**: which happenings start the workflow.
   - **Company Identified**: a company visits your website for the first time (once per company).
@@ -68,7 +68,7 @@ The **Webmetic Trigger** node starts the workflow within about two minutes of a 
   - **Segment Entered**: a company newly matches a segment (once per company and segment). Needs the **Segment ID**: open the segment in your Webmetic dashboard and copy its ID from the address bar.
 - **Websites** (optional): the websites of your account to receive events for, separated by commas. Leave it empty for all websites. Use the main domain as shown under **Menu › Websites**, without `https://` and without `www.`.
 
-Each event is one item with the company's fields at the top level (`company_id`, `company_name`, `company_url`, `city`, `industry` and more, the same fields as the visits nodes), plus `event`, `event_id`, `website`, `occurred_at`, `test`, `visit` (the visit with its page views) and `segment`. A test send from the dashboard arrives with `test: true`.
+Each event is one item with the company's fields at the top level (`company_id`, `company_name`, `company_url`, `city`, `industry` and more, the same fields as the visits nodes), plus `event`, `event_id`, `website`, `occurred_at`, `test`, `visit` (the visit with its page views) and `segment`. The sample company arrives with `test: true`.
 
 Every event is signed. The node checks the `Webmetic-Signature` header against the secret it received when it registered the webhook and answers `401` to anything else, so nobody can feed your workflow invented visitors. On the Free plan, events arrive for the readable companies of the month only.
 
@@ -96,7 +96,7 @@ Webmetic sends events to public `https` addresses only. On n8n Cloud this works 
 | Find returns no item | Nobody at that company fits your departments and level. Nothing was charged. |
 | Webmetic cannot reach this n8n webhook address | Events go to public https addresses only. Use n8n Cloud or set `WEBHOOK_URL` to your server's public https address. |
 | Your Webmetic account has reached its number of webhooks | Remove a webhook you no longer need under **Integrations › Webhooks** in your Webmetic dashboard. |
-| The Webmetic Trigger receives nothing | Check the log under [Integrations › n8n](https://app.webmetic.de/?menu=n8n) in your dashboard. A paused or disabled webhook sends nothing; activate the workflow again to register it afresh. |
+| The Webmetic Trigger receives nothing | Check the log under [Integrations › Webhooks](https://app.webmetic.de/?menu=webhooks) in your dashboard. A paused or disabled webhook sends nothing; activate the workflow again to register it afresh. |
 
 ## Compatibility
 

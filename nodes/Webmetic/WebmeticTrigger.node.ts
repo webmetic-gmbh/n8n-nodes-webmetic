@@ -10,6 +10,7 @@ import {
   NodeApiError,
   NodeConnectionType,
   NodeOperationError,
+  sleep,
 } from "n8n-workflow";
 
 const BASE_URL = "https://hub.webmetic.de";
@@ -199,9 +200,8 @@ export class WebmeticTrigger implements INodeType {
     version: 1,
     subtitle: '={{$parameter["events"].join(", ")}}',
     description: "Starts the workflow when a company visits your website",
-    eventTriggerDescription: "Click Test under Integrations > n8n in your Webmetic dashboard",
-    activationMessage:
-      "Webmetic now sends new visits to this workflow. Send a sample company under Integrations > n8n in your Webmetic dashboard.",
+    eventTriggerDescription: "Webmetic sends a sample company in a few seconds",
+    activationMessage: "Webmetic now sends new visits to this workflow, usually within two minutes.",
     defaults: {
       name: "Webmetic Trigger",
     },
@@ -224,7 +224,7 @@ export class WebmeticTrigger implements INodeType {
     properties: [
       {
         displayName:
-          `Webmetic registers this webhook itself when the workflow is activated and removes it when the workflow is deactivated. Events reach public https addresses only. To test, open ${dashboardLink("?menu=n8n", "Integrations > n8n")} in your Webmetic dashboard and click Test.`,
+          `Webmetic registers this webhook itself when the workflow is activated and removes it when the workflow is deactivated. Events reach public https addresses only. To test, click Execute step: Webmetic sends a sample company within seconds.`,
         name: "setupNotice",
         type: "notice",
         default: "",
@@ -337,6 +337,14 @@ export class WebmeticTrigger implements INodeType {
         data.webhookId = created.id;
         // The secret is returned once; it stays with the workflow to check every event
         data.webhookSecret = created.secret;
+        if (this.getActivationMode() === "manual") {
+          // Listening for a test event: Webmetic sends one sample company (test: true).
+          // Not awaited and a moment later, so n8n already listens when it arrives.
+          const event = events[0] ?? "company.identified";
+          void sleep(1500)
+            .then(() => hubRequest.call(this, "POST", `/webhooks/${created.id}/test`, { event }))
+            .catch(() => undefined);
+        }
         return true;
       },
 
