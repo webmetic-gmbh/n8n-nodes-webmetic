@@ -93,6 +93,8 @@ Webmetic sends events to public `https` addresses only. On n8n Cloud this works 
 | Not enough Webmetic credits | Top up via your credit balance at the top of the [Webmetic dashboard](https://app.webmetic.de). |
 | This company has not visited your website | Pass the Company ID from a Webmetic visits node. |
 | Too many requests to Webmetic | Webmetic allows one request per second. Add a **Wait** node between Webmetic nodes. |
+| Contact search limit reached for this Webmetic account | Your account has used its new contact searches for the last 30 days. Running the workflow again will not help. Companies already searched stay available, and each revealed contact adds 5 more searches. Check your plan or let the workflow search fewer companies. |
+| Your Webmetic plan does not include this | Contact search is not part of the Free plan. Check your plan in the [Webmetic dashboard](https://app.webmetic.de). |
 | Find returns no item | Nobody at that company fits your departments and level. Nothing was charged. |
 | Webmetic cannot reach this n8n webhook address | Events go to public https addresses only. Use n8n Cloud or set `WEBHOOK_URL` to your server's public https address. |
 | Your Webmetic account has reached its number of webhooks | Remove a webhook you no longer need under **Integrations › Webhooks** in your Webmetic dashboard. |

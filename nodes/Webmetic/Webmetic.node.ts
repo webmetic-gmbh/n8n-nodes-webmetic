@@ -63,6 +63,22 @@ function explain(status: number, code: string, detail: JsonObject): [string, str
       "Without a website there is nobody to search for at this company.",
     ];
   }
+  if (code === "PLAN_REQUIRED") {
+    return [
+      "Your Webmetic plan does not include this",
+      String(detail.message ?? `Check your plan in the ${dashboardLink("", "Webmetic dashboard")}.`),
+    ];
+  }
+  if (code === "SEARCH_LIMIT_REACHED") {
+    const used =
+      detail.used != null && detail.limit != null
+        ? `This account has used ${detail.used} of ${detail.limit} new contact searches in the last ${detail.window_days ?? 30} days. `
+        : "";
+    return [
+      "Contact search limit reached for this Webmetic account",
+      `${used}Running the workflow again will not help. Companies already searched stay available, and each revealed contact adds 5 more searches. Check your plan in the ${dashboardLink("", "Webmetic dashboard")} or let the workflow search fewer companies.`,
+    ];
+  }
   if (status === 402) {
     return [
       "Not enough Webmetic credits",
