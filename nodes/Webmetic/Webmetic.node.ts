@@ -7,7 +7,7 @@ import {
   INodeTypeDescription,
   JsonObject,
   NodeApiError,
-  NodeConnectionType,
+  NodeConnectionTypes,
 } from "n8n-workflow";
 
 const dashboardLink = (query: string, text: string) =>
@@ -176,8 +176,8 @@ export class Webmetic implements INodeType {
     defaults: {
       name: "Webmetic",
     },
-    inputs: [NodeConnectionType.Main],
-    outputs: [NodeConnectionType.Main],
+    inputs: [NodeConnectionTypes.Main],
+    outputs: [NodeConnectionTypes.Main],
     usableAsTool: true,
     credentials: [
       {

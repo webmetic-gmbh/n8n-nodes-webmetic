@@ -8,7 +8,7 @@ import {
   IWebhookResponseData,
   JsonObject,
   NodeApiError,
-  NodeConnectionType,
+  NodeConnectionTypes,
   NodeOperationError,
   sleep,
 } from "n8n-workflow";
@@ -206,7 +206,7 @@ export class WebmeticTrigger implements INodeType {
       name: "Webmetic Trigger",
     },
     inputs: [],
-    outputs: [NodeConnectionType.Main],
+    outputs: [NodeConnectionTypes.Main],
     credentials: [
       {
         name: "webmeticApi",
